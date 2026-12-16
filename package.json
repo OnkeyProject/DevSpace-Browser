@@ -1,0 +1,29 @@
+{
+  "name": "devspace-browser",
+  "version": "1.0.0",
+  "description": "Minimalist desktop browser for developers with built-in multi-language code sandbox.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "keywords": [
+    "browser",
+    "electron",
+    "developer-tools",
+    "sandbox"
+  ],
+  "license": "MIT",
+  "build": {
+    "appId": "com.devspace.browser",
+    "productName": "DevSpace",
+    "win": {
+      "target": "portable",
+      "icon": "saturn.ico"
+    }
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0"
+  }
+}
