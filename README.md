@@ -15,7 +15,7 @@ To run DevSpace from source:
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/OnkeyProject/DevSpace-Browser
    cd DevSpace-Browser
    ```
 2. Install dependencies:
@@ -26,6 +26,7 @@ To run DevSpace from source:
    ```bash
    npm start
    ```
+
 
 ## Building from Source
 To compile a standalone portable `.exe` for Windows:
