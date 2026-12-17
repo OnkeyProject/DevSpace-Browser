@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <title>DevSpace</title>
   <link rel="stylesheet" href="style.css">
+  <style id="uiCustomStyle"></style>
 </head>
 <body class="theme-graphite">
   <div class="window">
@@ -33,7 +34,7 @@
         <button class="icon-btn" id="homeBtn" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></button>
       </div>
 
-      <div class="url-wrapper">
+      <div class="url-wrapper" id="urlWrapper">
         <div class="omnibox-shell">
           <input id="urlInput" type="text" placeholder="Search or enter URL / localhost:3000 (Ctrl+L / Ctrl+K)..." autocomplete="off" spellcheck="false">
           <div id="omniboxPopup" class="omnibox-popup hidden" role="listbox" aria-label="Address suggestions"></div>
@@ -42,7 +43,9 @@
       </div>
 
       <div class="nav-group">
+        <button class="icon-btn" id="downloadsBtn" title="Downloads (Ctrl+J)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"></path><polyline points="7 10 12 15 17 10"></polyline><path d="M5 21h14"></path></svg><span id="downloadBadge" class="download-badge hidden">0</span></button>
         <button class="icon-btn" id="inspectBtn" title="Page DevTools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></button>
+        <button class="icon-btn" id="commandBtn" title="Command Palette (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><rect x="8.5" y="8.5" width="7" height="7" rx="1"></rect></svg></button>
         <button class="tool-btn" id="devToggleBtn">Sandbox</button>
         <button class="icon-btn" id="settingsBtn" title="Settings (Ctrl+,)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
       </div>
@@ -55,20 +58,50 @@
         <div id="devResizer" class="dev-resizer"></div>
         <div class="sandbox-head">
           <span class="sandbox-kicker">SANDBOX / LOCAL WORKSPACE</span>
-          <span class="sandbox-kicker-sub">Isolated run context</span>
+          <span class="sandbox-kicker-sub">Run. Build. Inspect. Repeat.</span>
         </div>
         <div class="dev-toolbar">
-          <select id="langSelect" class="dark-select">
+          <select id="langSelect" class="dark-select" aria-label="Language">
             <option value="cpp">C++ (g++)</option>
             <option value="python">Python</option>
             <option value="js">JavaScript</option>
+            <option value="ts">TypeScript</option>
+            <option value="html">HTML / Web</option>
+            <option value="go">Go</option>
+            <option value="rust">Rust</option>
+            <option value="java">Java</option>
+            <option value="bash">Bash</option>
+          </select>
+          <select id="templateSelect" class="dark-select" aria-label="Template">
+            <option value="starter">Starter</option>
           </select>
           <button class="action-btn primary" id="runCodeBtn">Run</button>
           <button class="action-btn" id="buildExeBtn">Build .exe</button>
           <button class="action-btn" id="saveCodeBtn">Save</button>
         </div>
-        <textarea id="codeEditor" spellcheck="false"></textarea>
-        <div class="console-header"><span>Output</span><button class="clear-btn" id="clearConsoleBtn">Clear</button></div>
+        <div class="sandbox-actions">
+          <button class="mini-action" id="resetCodeBtn" title="Load starter template">Reset</button>
+          <button class="mini-action" id="previewHtmlBtn" title="Preview HTML in a new tab">Preview</button>
+          <label class="mini-toggle"><input type="checkbox" id="wrapCodeToggle"> Wrap</label>
+          <label class="font-control"><span>Text</span><input type="range" id="editorFontRange" min="11" max="17" step="0.5" value="12.5"></label>
+          <label class="mini-toggle"><input type="checkbox" id="autoSaveToggle" checked> Autosave</label>
+        </div>
+        <div class="editor-shell">
+          <div id="editorGutter" class="editor-gutter" aria-hidden="true">1</div>
+          <textarea id="codeEditor" spellcheck="false" aria-label="Code editor"></textarea>
+        </div>
+        <details class="sandbox-io">
+          <summary>Input / stdin</summary>
+          <textarea id="stdinInput" spellcheck="false" placeholder="Optional program input..."></textarea>
+        </details>
+        <div class="console-header">
+          <span>Output</span>
+          <span class="console-actions">
+            <button class="clear-btn" id="copyOutputBtn">Copy</button>
+            <button class="clear-btn" id="downloadOutputBtn">Save</button>
+            <button class="clear-btn" id="clearConsoleBtn">Clear</button>
+          </span>
+        </div>
         <pre id="consoleOutput" class="console-output">Ready (Ctrl+Enter).</pre>
         <div id="sandboxStatus" class="sandbox-status" aria-live="polite">
           <span class="status-item"><span class="status-label">STATUS</span><span id="sandboxStatusText" class="status-value" data-state="idle">Idle</span></span>
@@ -78,6 +111,25 @@
         </div>
       </aside>
     </div>
+
+    <footer id="statusBar" class="status-bar">
+      <span class="status-chip" id="statusTabs">1 tab</span>
+      <span class="status-chip" id="statusShield">Shield: 0 blocked</span>
+      <span class="status-chip" id="statusZoom">100%</span>
+      <span class="status-chip status-chip-action" id="statusGuide" title="Replay the guided tour">Guide</span>
+      <span class="status-spacer"></span>
+      <span class="status-chip" id="statusClock">--:--</span>
+      <span class="status-chip status-chip-action" id="statusSettings" title="Open settings">Settings</span>
+    </footer>
+  </div>
+
+  <!-- Find in page -->
+  <div id="findBar" class="find-bar hidden">
+    <input id="findInput" type="text" placeholder="Find in page..." autocomplete="off" spellcheck="false">
+    <span id="findCount" class="find-count tabular"></span>
+    <button class="mini-action" id="findPrevBtn">Prev</button>
+    <button class="mini-action" id="findNextBtn">Next</button>
+    <button class="close-modal mini-close" id="closeFindBtn" aria-label="Close find" title="Close find"><span class="x-icon" aria-hidden="true"></span></button>
   </div>
 
   <!-- Settings Modal -->
@@ -86,10 +138,14 @@
       <div class="settings-sidebar">
         <div class="settings-logo">Settings</div>
         <button class="set-nav active" data-tab="appearance">Appearance</button>
+        <button class="set-nav" data-tab="interface">Interface & Layout</button>
+        <button class="set-nav" data-tab="general">General</button>
         <button class="set-nav" data-tab="shield">Shield & Privacy</button>
         <button class="set-nav" data-tab="css">Custom CSS</button>
         <button class="set-nav" data-tab="library">Library & Notes</button>
+        <button class="set-nav" data-tab="shortcuts">Keyboard Shortcuts</button>
         <button class="set-nav" data-tab="engine">Performance</button>
+        <button class="set-nav" data-tab="storage">Storage</button>
       </div>
 
       <div class="settings-main">
@@ -124,7 +180,6 @@
                   <button class="theme-card" data-theme="theme-nord"><span class="dot" style="background:#cfcfcf"></span><span class="theme-meta"><b>Mono 02</b><small>Silver</small></span></button>
                   <button class="theme-card" data-theme="theme-amber"><span class="dot" style="background:#b8b8b8"></span><span class="theme-meta"><b>Mono 03</b><small>Ash</small></span></button>
                   <button class="theme-card" data-theme="theme-emerald"><span class="dot" style="background:#9e9e9e"></span><span class="theme-meta"><b>Mono 04</b><small>Slate</small></span></button>
-                  <button class="theme-card" data-theme="theme-crimson"><span class="dot" style="background:#ffffff"></span><span class="theme-meta"><b>Mono 05</b><small>Inverted</small></span></button>
                 </div>
               </div>
 
@@ -215,10 +270,104 @@
           </div>
         </div>
 
+        <!-- Interface & Layout -->
+        <div class="set-page" id="page-interface">
+          <div class="page-head">
+            <div>
+              <h3>Interface & Layout</h3>
+              <p class="page-sub">Tune every surface, size, density and motion. Everything applies live.</p>
+            </div>
+            <button class="action-btn" id="resetLayoutBtn">Reset layout</button>
+          </div>
+
+          <div class="setting-card">
+            <div class="control-row"><span>Interface scale</span><span class="muted-inline"><b id="uiScaleVal">100%</b></span></div>
+            <input type="range" id="uiScaleRange" min="80" max="125" step="5" value="100">
+            <div class="control-row"><span>Titlebar height</span><span class="muted-inline"><b id="titlebarHeightVal">44px</b></span></div>
+            <input type="range" id="titlebarHeightRange" min="34" max="64" step="2" value="44">
+            <div class="control-row"><span>Navbar height</span><span class="muted-inline"><b id="navbarHeightVal">46px</b></span></div>
+            <input type="range" id="navbarHeightRange" min="38" max="68" step="2" value="46">
+            <div class="control-row"><span>Tab width</span><span class="muted-inline"><b id="tabWidthVal">128px</b></span></div>
+            <input type="range" id="tabWidthRange" min="90" max="220" step="2" value="128">
+            <div class="control-row"><span>Sandbox width</span><span class="muted-inline"><b id="sandboxWidthVal">520px</b></span></div>
+            <input type="range" id="sandboxWidthRange" min="320" max="900" step="10" value="520">
+          </div>
+
+          <div class="setting-card">
+            <span class="sub-label">Glass & borders</span>
+            <div class="control-row"><span>Backdrop blur</span><span class="muted-inline"><b id="blurVal">18px</b></span></div>
+            <input type="range" id="blurRange" min="0" max="36" step="2" value="18">
+            <div class="control-row"><span>Border strength</span><span class="muted-inline"><b id="borderVal">100%</b></span></div>
+            <input type="range" id="borderRange" min="0" max="200" step="10" value="100">
+            <div class="control-row"><span>Surface opacity</span><span class="muted-inline"><b id="opacityVal">100%</b></span></div>
+            <input type="range" id="opacityRange" min="60" max="100" step="2" value="100">
+            <div class="control-row"><span>Animation speed</span><span class="muted-inline"><b id="animSpeedVal">100%</b></span></div>
+            <input type="range" id="animSpeedRange" min="0" max="200" step="10" value="100">
+          </div>
+
+          <div class="setting-card">
+            <span class="sub-label">Typography</span>
+            <div class="control-row"><span>Editor font</span><select id="editorFontSelect" class="dark-select"><option value="cascade">Cascadia Code</option><option value="consolas">Consolas</option><option value="mono">Segoe UI Mono</option><option value="courier">Courier New</option></select></div>
+            <div class="control-row"><span>Editor line height</span><span class="muted-inline"><b id="lineHeightVal">1.55</b></span></div>
+            <input type="range" id="lineHeightRange" min="1.2" max="2" step="0.05" value="1.55">
+            <div class="control-row"><span>Output font size</span><span class="muted-inline"><b id="outputFontVal">11.5px</b></span></div>
+            <input type="range" id="outputFontRange" min="9" max="16" step="0.5" value="11.5">
+          </div>
+
+          <div class="setting-card">
+            <span class="sub-label">Visibility</span>
+            <label class="toggle-row"><span>Show workspace badge</span><input type="checkbox" id="showBadgeToggle" checked></label>
+            <label class="toggle-row"><span>Show status bar</span><input type="checkbox" id="showStatusBarToggle" checked></label>
+            <label class="toggle-row"><span>Show tab favicons</span><input type="checkbox" id="showFaviconsToggle" checked></label>
+            <label class="toggle-row"><span>Show quick shortcuts on home</span><input type="checkbox" id="showTilesToggle" checked></label>
+          </div>
+
+          <div class="setting-card">
+            <div class="setting-card-head">
+              <span class="sub-label">Interface CSS (advanced)</span>
+              <button class="clear-btn" id="resetUiCssBtn">Reset CSS</button>
+            </div>
+            <p class="preview-hint">Inject CSS into the DevSpace interface itself. Any element, any value.</p>
+            <textarea id="uiCssInput" class="css-editor" spellcheck="false" placeholder="/* Example: .tab { font-weight: 700; } */"></textarea>
+          </div>
+        </div>
+
+        <!-- General -->
+        <div class="set-page" id="page-general">
+          <div class="page-head">
+            <div>
+              <h3>General</h3>
+              <p class="page-sub">Startup behaviour, guided tour and full configuration backup.</p>
+            </div>
+          </div>
+          <div class="setting-card">
+            <span class="sub-label">Guided tour</span>
+            <label class="toggle-row"><span>Show guide on startup</span><input type="checkbox" id="showGuideToggle" checked></label>
+            <button class="action-btn" id="replayGuideBtn">Replay guide now</button>
+          </div>
+          <div class="setting-card">
+            <span class="sub-label">Startup</span>
+            <label class="toggle-row"><span>Start maximized</span><input type="checkbox" id="startMaximizedToggle" checked></label>
+            <label class="toggle-row"><span>Restore last session tabs</span><input type="checkbox" id="restoreSessionToggle"></label>
+          </div>
+          <div class="setting-card">
+            <span class="sub-label">Backup & restore</span>
+            <p class="preview-hint">Copy the full configuration, or paste it back to restore every setting and keybinding.</p>
+            <textarea id="settingsJsonArea" class="css-editor" spellcheck="false" placeholder="Configuration JSON..."></textarea>
+            <div class="modal-actions">
+              <button class="action-btn" id="exportSettingsBtn">Export</button>
+              <button class="action-btn primary" id="importSettingsBtn">Import</button>
+              <button class="action-btn" id="resetAllBtn">Reset everything</button>
+            </div>
+          </div>
+        </div>
+
         <!-- Shield & Privacy -->
         <div class="set-page" id="page-shield">
           <h3>Shield & Privacy</h3>
-          <label class="toggle-row"><span>Block Ads & Trackers</span><input type="checkbox" id="blockAdsToggle" checked></label>
+          <label class="toggle-row"><span>Block Ads</span><input type="checkbox" id="blockAdsToggle" checked></label>
+          <label class="toggle-row"><span>Block Trackers & Analytics</span><input type="checkbox" id="blockTrackersToggle" checked></label>
+          <label class="toggle-row"><span>Block Crypto Miners</span><input type="checkbox" id="blockMinersToggle" checked></label>
           <label class="toggle-row"><span>HTTPS-Only Mode (Force SSL)</span><input type="checkbox" id="httpsOnlyToggle"></label>
           <label class="toggle-row"><span>Send Do-Not-Track (DNT) Header</span><input type="checkbox" id="dntToggle" checked></label>
           <div class="control-row">
@@ -229,6 +378,11 @@
               <option value="firefox">Windows Firefox</option>
               <option value="iphone">iPhone Safari (Mobile)</option>
             </select>
+          </div>
+          <div class="setting-card shield-stats">
+            <span class="sub-label">Shield activity</span>
+            <div class="control-row"><span>Blocked requests</span><span id="shieldBlockedCount" class="scope-pill tabular">0</span></div>
+            <button class="action-btn" id="resetShieldBtn">Reset counter</button>
           </div>
           <span class="sub-label">Default Search Engine</span>
           <div class="seg-row">
@@ -278,6 +432,40 @@
           </label>
           <button class="action-btn" id="freeMemBtn">Freeze Background Tabs Now</button>
         </div>
+
+        <!-- Keyboard Shortcuts -->
+        <div class="set-page" id="page-shortcuts">
+          <div class="page-head">
+            <div>
+              <h3>Keyboard Shortcuts</h3>
+              <p class="page-sub">Chrome-style defaults. Click a key and press a new combination to rebind it.</p>
+            </div>
+            <button class="action-btn" id="resetShortcutsBtn">Restore defaults</button>
+          </div>
+          <div id="shortcutList" class="shortcut-list"></div>
+          <p class="preview-hint">Press Esc while capturing to cancel. Backspace clears a binding.</p>
+        </div>
+
+        <!-- Storage -->
+        <div class="set-page" id="page-storage">
+          <h3>Storage & Profile</h3>
+          <p class="page-sub">DevSpace keeps its own folder on Windows with downloads, cache and local data.</p>
+          <div class="setting-card">
+            <span class="sub-label">Profile folder</span>
+            <div id="profileRootPath" class="path-value">Loading...</div>
+            <button class="action-btn" id="openProfileFolderBtn">Open profile folder</button>
+          </div>
+          <div class="setting-card">
+            <span class="sub-label">Downloads</span>
+            <div id="profileDownloadsPath" class="path-value">Loading...</div>
+            <button class="action-btn" id="openProfileDownloadsBtn">Open downloads folder</button>
+          </div>
+          <div class="setting-card">
+            <span class="sub-label">Cache</span>
+            <div id="profileCachePath" class="path-value">Loading...</div>
+            <button class="action-btn" id="openProfileCacheBtn">Open cache folder</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -295,6 +483,20 @@
     </div>
   </div>
 
+  <!-- Downloads -->
+  <div id="downloadsModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-card downloads-card" role="dialog" aria-modal="true" aria-label="Downloads">
+      <button class="close-modal" id="closeDownloadsBtn" aria-label="Close Downloads" title="Close Downloads"><span class="x-icon" aria-hidden="true"></span></button>
+      <h4>Downloads</h4>
+      <p class="download-sub">Files are saved to the DevSpace profile folder.</p>
+      <div id="downloadsList" class="scroll-list downloads-list"></div>
+      <div class="modal-actions">
+        <button class="action-btn" id="clearDownloadsBtn">Clear list</button>
+        <button class="action-btn primary" id="openDownloadsFolderBtn">Open folder</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Command Palette -->
   <div id="commandPalette" class="modal hidden" aria-hidden="true">
     <div class="command-palette" role="dialog" aria-modal="true" aria-label="Command palette">
@@ -308,6 +510,32 @@
         <span>Enter to run</span>
         <span>Up/Down to navigate</span>
         <span>Type URL to open</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- First-run guided tour -->
+  <div id="onboarding" class="onboarding hidden" aria-hidden="true">
+    <div id="onboardSpotlight" class="onboard-spotlight"></div>
+    <div class="onboard-card" role="dialog" aria-modal="true" aria-label="Getting started">
+      <button class="close-modal" id="onboardCloseBtn" aria-label="Close guide" title="Close guide"><span class="x-icon" aria-hidden="true"></span></button>
+      <div class="onboard-progress"><div id="onboardProgressFill" class="onboard-progress-fill"></div></div>
+      <div class="onboard-body">
+        <div class="onboard-visual" id="onboardVisual" aria-hidden="true"></div>
+        <div class="onboard-copy">
+          <span class="onboard-kicker" id="onboardKicker">WELCOME / 01</span>
+          <h2 id="onboardTitle">Welcome to DevSpace</h2>
+          <p id="onboardText"></p>
+          <div class="onboard-tip" id="onboardTip"></div>
+        </div>
+      </div>
+      <div class="onboard-foot">
+        <label class="mini-toggle"><input type="checkbox" id="onboardDisable"> Don't show again</label>
+        <div class="onboard-dots" id="onboardDots"></div>
+        <div class="onboard-nav">
+          <button class="action-btn" id="onboardBackBtn">Back</button>
+          <button class="action-btn primary" id="onboardNextBtn">Next</button>
+        </div>
       </div>
     </div>
   </div>

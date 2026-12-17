@@ -1,6 +1,6 @@
 {
   "name": "devspace-browser",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Minimalist desktop browser for developers with built-in multi-language code sandbox.",
   "main": "main.js",
   "scripts": {
